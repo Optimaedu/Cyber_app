@@ -4,12 +4,14 @@ import { devLogger, writeLogger } from "./middleware/logger.js";
 import morgan from "morgan";
 import clientRouter from "./routes/clients.router.js"
 import cookieParser from "cookie-parser";
+import { limit } from "./config/limiter.js";
 
 const app = express()
 app.use(express.json({limit: "20kb"}))
 app.use(devLogger)
 app.use(cookieParser())
 app.use(morgan("combined", {stream: writeLogger}))
+app.use(limit)
 app.use('/v1', indexRouter)
 app.use("/v1/client", clientRouter)
 app.get("/", (req, res)=> {
