@@ -14,3 +14,13 @@ export async function createPlayer(data:Player) {
         return "Database error"
     }
 }
+
+export async function updatePlayer(data:Player) {
+    try {
+        const player =await db.query("UPDATE player SET username = $1 WHERE  ", [data.game_id, data.username])
+        return player ?? null
+    } catch (error) {
+        console.log(error)
+        return "Database error"
+    }
+}

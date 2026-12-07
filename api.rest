@@ -1,24 +1,23 @@
 GET http://127.0.0.1:3000/v1/client/test HTTP/1.1
 content-type: application/json
-Cookie: token=eyhbGciOiJIUzI1NiIsIn5cCI6IkpXVCJ9.eyJpZCI6ImFoYnhmZHh2a2M0bjc3aXZucXU5IiwiaWF0IjoxNzk1NDM0MjI4fQ.MPNCH8YJnokKPIPNTxKVItf8M4pCUCUbEodNm2RI7TA
-
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODk4NDQzLCJpYXQiOjE3OTY2MzQzNjV9.Q-Tqz0XHbekG_WHAxMgYhQMbeERqcV7SZztLkLV0Vcg
 ###
 
 POST http://127.0.0.1:3000/v1/client/register HTTP/1.1
 content-type: application/json
 
 {
-    "username": "chris9"
+    "username": "Christian"
 }
 
 ###
 
 POST http://127.0.0.1:3000/v1/games HTTP/1.1
 content-type: application/json
-Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IndobTdveHlidjI3N2t3dWEyZ2JpIiwiaWF0IjoxNzk2MTIxMzc0fQ.sUjoJYG8ptcpoxfZB2Wr9vr83ZVVkr_7O0TULxVK-9M
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6eyJsZW5ndGgiOjEzMywibmFtZSI6ImVycm9yIiwic2V2ZXJpdHkiOiJFUlJPUiIsImNvZGUiOiI0MjcwMyIsInBvc2l0aW9uIjoiNDciLCJmaWxlIjoicGFyc2VfdGFyZ2V0LmMiLCJsaW5lIjoiMTA2NiIsInJvdXRpbmUiOiJjaGVja0luc2VydFRhcmdldHMifSwiaWF0IjoxNzk2NjMxNzk0fQ.weot7g4VYdwgHDTM4OveYtjROkkQM1IQtNDaYfz9pFE
 
 {
-    "client_id": 8,
+    "client_id": 898443,
     "slug" : "hexen",
     "title" : "Hexen",
     "max_score" : 100
@@ -27,9 +26,9 @@ Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IndobTdveHlidjI3N2t3d
 
 ###
 
-GET http://127.0.0.1:3000/v1/games/hexen HTTP/1.1
+GET http://127.0.0.1:3000/v1/games HTTP/1.1
 content-type: application/json
-Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IndobTdveHlidjI3N2t3dWEyZ2JpIiwiaWF0IjoxNzk2MTIxMzc0fQ.sUjoJYG8ptcpoxfZB2Wr9vr83ZVVkr_7O0TULxVK-9M
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6eyJsZW5ndGgiOjEzMywibmFtZSI6ImVycm9yIiwic2V2ZXJpdHkiOiJFUlJPUiIsImNvZGUiOiI0MjcwMyIsInBvc2l0aW9uIjoiNDciLCJmaWxlIjoicGFyc2VfdGFyZ2V0LmMiLCJsaW5lIjoiMTA2NiIsInJvdXRpbmUiOiJjaGVja0luc2VydFRhcmdldHMifSwiaWF0IjoxNzk2NjMxNzk0fQ.weot7g4VYdwgHDTM4OveYtjROkkQM1IQtNDaYfz9pFE
 
 ###
 

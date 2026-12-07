@@ -36,4 +36,27 @@ CREATE TABLE scores (
 CREATE INDEX idx_scores_player_score ON scores (player_id, score DESC);
 CREATE INDEX idx_scores_created_at   ON scores (created_at);
 
+ALTER TABLE api_clients ADD COLUMN player_id TEXT UNIQUE;
+
+
+-- Här korrigerar vi felet för att fungerar bättre
+
+ALTER TABLE api_clients DROP COLUMN IF EXISTS player_id;
+ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS key_prefix   TEXT NOT NULL DEFAULT '';
+ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS revoked_at   TIMESTAMPTZ;
+ALTER TABLE api_clients ADD COLUMN IF NOT EXISTS last_used_at TIMESTAMPTZ;
+ALTER TABLE api_clients
+  ADD COLUMN rate_limit_per_min INT NOT NULL DEFAULT 60 CHECK (rate_limit_per_min > 0);
+ALTER TABLE games ALTER COLUMN client_id SET NOT NULL;
+ALTER TABLE players ADD COLUMN client_id INT;
+UPDATE players p SET client_id = g.client_id FROM games g WHERE g.id = p.game_id;
+ALTER TABLE players ALTER COLUMN client_id SET NOT NULL;
+ 
+-- för att säkersälla att det länkas till rätt id
+ALTER TABLE games   ADD CONSTRAINT games_id_client_uq UNIQUE (id, client_id);
+ALTER TABLE players ADD CONSTRAINT players_game_client_fk
+ FOREIGN KEY (game_id, client_id) REFERENCES games (id, client_id) ON DELETE CASCADE;
+
+CREATE INDEX idx_players_client ON players (client_id);
+
 COMMIT;
