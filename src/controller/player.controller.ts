@@ -5,7 +5,10 @@ import { createPlayer } from "../model/player.model.js";
 export async function createPlayerController(req:Request, res: Response) {
     try {
         const player = await createPlayer(req.body)
-        return player
+        if(!player) {
+            res.status(401).json({msg:"Something went wrong"})
+        }
+       res.status(201).json({msg: "player created"})
     } catch (error) {
         res.send(error)
     }

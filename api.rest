@@ -30,3 +30,15 @@ Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IndobTdveHlidjI3N2t3d
 GET http://127.0.0.1:3000/v1/games/hexen HTTP/1.1
 content-type: application/json
 Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IndobTdveHlidjI3N2t3dWEyZ2JpIiwiaWF0IjoxNzk2MTIxMzc0fQ.sUjoJYG8ptcpoxfZB2Wr9vr83ZVVkr_7O0TULxVK-9M
+
+###
+
+POST http://127.0.0.1:3000/v1/player HTTP/1.1
+content-type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IndobTdveHlidjI3N2t3dWEyZ2JpIiwiaWF0IjoxNzk2MTIxMzc0fQ.sUjoJYG8ptcpoxfZB2Wr9vr83ZVVkr_7O0TULxVK-9M
+
+{
+    "game_id": 5,
+    "username" : "zer0"
+
+}
