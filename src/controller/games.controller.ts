@@ -10,26 +10,34 @@ export async function allGamesController(req:Request, res:Response) {
             res.status(200).json(games)
         }
     } catch (error) {
-        res.send(error)
+         return res.status(500).json({
+            msg: "Database error"
+        });
     }
 
 }
 
 export async function saveGamesController(req:Request, res:Response) { 
+    if(req.user?.id == undefined){
+        res.status(401).json({msg: "Unauthorized"})
+        return
+    }
     try {
-        const games = await saveGame(req.body)
+        const games = await saveGame(req.body, req.user?.id)
         if(games) {
             res.status(200).json(games)
         }
     } catch (error) {
-        res.send(error)
+         return res.status(500).json({
+            msg: "Database error"
+        });
     }
 
 }
 
 export async function getGameBySlugController(req:Request, res:Response) {
     if(!req.params.slug || typeof(req.params.slug) != "string" ) {
-        return res.status(201).json({msg:"hmm"})
+        return res.status(201).json({msg:"No slug"})
     }
     try {
         const game = await getGameBySlug(req.params.slug)
@@ -42,8 +50,8 @@ export async function getGameBySlugController(req:Request, res:Response) {
         return res.status(200).json(game);
     } catch (error) {
         console.log(error)
-        return res.status(500).json({
-            msg: "Internal server error"
+         return res.status(500).json({
+            msg: "Database error"
         });
     }
 }

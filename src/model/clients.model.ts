@@ -22,13 +22,9 @@ export async function validateClient(hash:string) {
   if(!process.env.JWT_SECRET) {
     return
   }
-
   const payload = jwt.verify(hash, process.env.JWT_SECRET) as {id:string}
-  console.log(payload)
-
   try {
     const client = await db.query("SELECT id, name FROM api_clients WHERE id = $1", [payload.id])
-    console.log(client.rows)
     return client.rows[0] ?? null
   } catch (error) {
     console.log(error)

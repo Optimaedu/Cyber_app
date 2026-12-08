@@ -15,7 +15,9 @@ export async function registerClientsController(req: Request, res:Response) {
         res.status(201).json("API_key created") 
     } catch (err) {
         console.error(err)
-        res.status(403).json({msg: "Database error"})
+         return res.status(500).json({
+            msg: "Database error"
+        });
     }
 }   
 

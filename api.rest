@@ -1,25 +1,24 @@
 GET http://127.0.0.1:3000/v1/client/test HTTP/1.1
 content-type: application/json
-Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODk4NDQzLCJpYXQiOjE3OTY2MzQzNjV9.Q-Tqz0XHbekG_WHAxMgYhQMbeERqcV7SZztLkLV0Vcg
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3OTY2Mzk1NDR9.yeuZGYtdUmh_OrCRc4CURe6wcj0VPQmmwUs268aTkB8
 ###
 
 POST http://127.0.0.1:3000/v1/client/register HTTP/1.1
 content-type: application/json
 
 {
-    "username": "Christian"
+    "username": "jimi"
 }
 
 ###
 
 POST http://127.0.0.1:3000/v1/games HTTP/1.1
 content-type: application/json
-Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6eyJsZW5ndGgiOjEzMywibmFtZSI6ImVycm9yIiwic2V2ZXJpdHkiOiJFUlJPUiIsImNvZGUiOiI0MjcwMyIsInBvc2l0aW9uIjoiNDciLCJmaWxlIjoicGFyc2VfdGFyZ2V0LmMiLCJsaW5lIjoiMTA2NiIsInJvdXRpbmUiOiJjaGVja0luc2VydFRhcmdldHMifSwiaWF0IjoxNzk2NjMxNzk0fQ.weot7g4VYdwgHDTM4OveYtjROkkQM1IQtNDaYfz9pFE
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3OTY2Mzk1NDR9.yeuZGYtdUmh_OrCRc4CURe6wcj0VPQmmwUs268aTkB8
 
 {
-    "client_id": 898443,
-    "slug" : "hexen",
-    "title" : "Hexen",
+    "slug" : "gta6",
+    "title" : "GTA VI",
     "max_score" : 100
 
 }
@@ -34,10 +33,16 @@ Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6eyJsZW5ndGgiOjEzMywib
 
 POST http://127.0.0.1:3000/v1/player HTTP/1.1
 content-type: application/json
-Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IndobTdveHlidjI3N2t3dWEyZ2JpIiwiaWF0IjoxNzk2MTIxMzc0fQ.sUjoJYG8ptcpoxfZB2Wr9vr83ZVVkr_7O0TULxVK-9M
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3OTY2Mzk1NDR9.yeuZGYtdUmh_OrCRc4CURe6wcj0VPQmmwUs268aTkB8
 
 {
     "game_id": 5,
     "username" : "zer0"
 
 }
+
+###
+
+GET http://127.0.0.1:3000/v1/games/gta6 HTTP/1.1
+content-type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3OTY2Mzk1NDR9.yeuZGYtdUmh_OrCRc4CURe6wcj0VPQmmwUs268aTkB8
