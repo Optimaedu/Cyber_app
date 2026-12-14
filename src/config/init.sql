@@ -59,4 +59,21 @@ ALTER TABLE players ADD CONSTRAINT players_game_client_fk
 
 CREATE INDEX idx_players_client ON players (client_id);
 
+-- uppdatering 8.12
+
+ALTER TABLE players
+DROP CONSTRAINT players_game_client_fk;
+
+ALTER TABLE players
+ADD CONSTRAINT players_game_fk
+FOREIGN KEY (game_id)
+REFERENCES games(id)
+ON DELETE CASCADE;
+
+ALTER TABLE players
+ADD CONSTRAINT players_client_fk
+FOREIGN KEY (client_id)
+REFERENCES api_clients(id)
+ON DELETE CASCADE;
+
 COMMIT;

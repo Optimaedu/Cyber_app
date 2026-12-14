@@ -7,6 +7,7 @@ import gamesRouter from "./routes/games.router.js"
 import cookieParser from "cookie-parser";
 import { limit } from "./config/limiter.js";
 import playerRouter from './routes/player.routes.js'
+import scoreRouter from './routes/score.router.js'
 
 const app = express()
 app.use(express.json({limit: "20kb"}))
@@ -18,6 +19,7 @@ app.use('/v1', indexRouter)
 app.use("/v1/client", clientRouter)
 app.use("/v1/games", gamesRouter)
 app.use('/v1/player', playerRouter)
+app.use('/v1/score', scoreRouter)
 app.get("/", (req, res)=> {
     res.json({msg:"test"})
 })

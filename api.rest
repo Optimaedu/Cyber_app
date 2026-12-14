@@ -36,8 +36,8 @@ content-type: application/json
 Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3OTY2Mzk1NDR9.yeuZGYtdUmh_OrCRc4CURe6wcj0VPQmmwUs268aTkB8
 
 {
-    "game_id": 5,
-    "username" : "zer0"
+    "game_id": 10,
+    "username" : "Jimi"
 
 }
 
@@ -46,3 +46,15 @@ Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3O
 GET http://127.0.0.1:3000/v1/games/gta6 HTTP/1.1
 content-type: application/json
 Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3OTY2Mzk1NDR9.yeuZGYtdUmh_OrCRc4CURe6wcj0VPQmmwUs268aTkB8
+
+
+###
+POST http://127.0.0.1:3000/v1/score HTTP/1.1
+content-type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzEwNzUwLCJpYXQiOjE3OTY2Mzk1NDR9.yeuZGYtdUmh_OrCRc4CURe6wcj0VPQmmwUs268aTkB8
+
+{
+    "player_id": 22,
+    "score" : 23
+
+}
